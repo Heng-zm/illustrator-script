@@ -859,7 +859,7 @@ body.theme-light {
     height: 5px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 2px rgba(46, 122, 251, 0.25);
+    box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.25);
     animation: livePulse 2s infinite ease-in-out;
 }
 
@@ -884,9 +884,9 @@ body.theme-light {
 }
 
 .ticket-chip.chip-accent {
-    border-color: rgba(46, 122, 251, 0.35);
+    border-color: rgba(var(--accent-rgb), 0.35);
     color: var(--accent);
-    background: rgba(46, 122, 251, 0.08);
+    background: rgba(var(--accent-rgb), 0.08);
 }
 
 .ticket-chip.chip-kiss {
@@ -3048,7 +3048,7 @@ input[type="checkbox"].switch:checked:hover {
     font-size: 9px;
     font-weight: 700;
     color: var(--accent);
-    background: rgba(46, 122, 251, 0.12);
+    background: rgba(var(--accent-rgb), 0.12);
     letter-spacing: 0.5px;
     border-radius: 99px;
     padding: 2px 8px;
@@ -8552,4 +8552,373 @@ body.theme-light .embed-card-header > span:first-child, body.theme-medium-light 
     .tool-card.is-running::after {
         animation: none !important;
     }
+}
+
+/* ==================================================================
+   6. Visual refresh - "Ink & Signal"
+   Cool ink neutrals, one electric signal blue, hairline elevation and a
+   category rail that only shows on hover. Appended last on purpose: it
+   overrides the catalog pass above without rewriting it, and every theme
+   re-declares its tokens so the Illustrator host still drives the mode.
+   ================================================================== */
+
+/* ------------------------------------------------------------------
+   6.1 Palette
+   ------------------------------------------------------------------ */
+:root,
+body.theme-dark {
+    --bg-main: #14171c;
+    --bg-surface: #1b1f27;
+    --bg-surface-hover: #242a34;
+    --bg-surface-active: #2e3540;
+    --bg-hover: var(--bg-surface-hover);
+    --border-color: #2b313b;
+    --border-strong: #454e5c;
+    --text-primary: #eef2f8;
+    --text-secondary: #a7b1c0;
+    --text-muted: #737e8f;
+    --accent-rgb: 58, 134, 255;
+    --accent: rgb(var(--accent-rgb));
+    --accent-hover: #6ba0ff;
+    --accent-active: #2f74e6;
+    --accent-text: #ffffff;
+    --accent-subtle: rgba(var(--accent-rgb), 0.14);
+    --prepress-rgb: 52, 211, 153;
+    --layout-rgb: 167, 139, 250;
+    --util-rgb: 251, 191, 36;
+    --success: #37d39a;
+    --danger: #f06363;
+    --star-active: #fbbf24;
+    --star-inactive: #5c6675;
+    --line-soft: rgba(255, 255, 255, 0.07);
+    --hair: rgba(255, 255, 255, 0.06);
+    --tile: var(--bg-surface-active);
+    --ring: 0 0 0 3px rgba(var(--accent-rgb), 0.22);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.32);
+    --shadow-2: 0 8px 22px rgba(0, 0, 0, 0.42);
+    --shadow-3: 0 20px 52px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    color-scheme: dark;
+}
+
+body.theme-medium-dark {
+    --bg-main: #1f242c;
+    --bg-surface: #272d37;
+    --bg-surface-hover: #313846;
+    --bg-surface-active: #3b4453;
+    --border-color: #39414f;
+    --border-strong: #556072;
+    --text-primary: #e9eef6;
+    --text-secondary: #a6b0c0;
+    --text-muted: #7b8595;
+    --line-soft: rgba(255, 255, 255, 0.07);
+    --hair: rgba(255, 255, 255, 0.06);
+    --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    color-scheme: dark;
+}
+
+body.theme-medium-light {
+    --bg-main: #d4d8df;
+    --bg-surface: #e7eaf0;
+    --bg-surface-hover: #f0f2f7;
+    --bg-surface-active: #f7f9fc;
+    --border-color: #c4c9d3;
+    --border-strong: #a4abb8;
+    --text-primary: #161a21;
+    --text-secondary: #444b57;
+    --text-muted: #6b7380;
+    --accent-rgb: 37, 99, 235;
+    --accent: rgb(var(--accent-rgb));
+    --accent-hover: #1d4ed8;
+    --accent-active: #1e40af;
+    --accent-text: #ffffff;
+    --accent-subtle: rgba(var(--accent-rgb), 0.1);
+    --prepress-rgb: 4, 120, 87;
+    --layout-rgb: 109, 40, 217;
+    --util-rgb: 180, 83, 9;
+    --success: #0f9d63;
+    --danger: #d32f2f;
+    --star-active: #d99100;
+    --star-inactive: #9aa2b0;
+    --line-soft: rgba(16, 24, 40, 0.08);
+    --hair: rgba(16, 24, 40, 0.06);
+    --tile: var(--bg-surface-active);
+    --ring: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
+    --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.08);
+    --shadow-2: 0 8px 22px rgba(16, 24, 40, 0.12);
+    --shadow-3: 0 20px 52px rgba(16, 24, 40, 0.2), 0 2px 8px rgba(16, 24, 40, 0.08);
+    --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.07);
+    --shadow-card-hover: 0 6px 16px rgba(16, 24, 40, 0.12);
+    --shadow-hover: 0 6px 16px rgba(16, 24, 40, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    color-scheme: light;
+}
+
+body.theme-light {
+    --bg-main: #f3f5f8;
+    --bg-surface: #ffffff;
+    --bg-surface-hover: #eef1f6;
+    --bg-surface-active: #e2e6ed;
+    --border-color: #d8dce4;
+    --border-strong: #b6bcc8;
+    --text-primary: #14181f;
+    --text-secondary: #4a515d;
+    --text-muted: #79818f;
+    --accent-rgb: 37, 99, 235;
+    --accent: rgb(var(--accent-rgb));
+    --accent-hover: #1d4ed8;
+    --accent-active: #1e40af;
+    --accent-text: #ffffff;
+    --accent-subtle: rgba(var(--accent-rgb), 0.1);
+    --prepress-rgb: 4, 120, 87;
+    --layout-rgb: 109, 40, 217;
+    --util-rgb: 180, 83, 9;
+    --success: #0f9d63;
+    --danger: #d32f2f;
+    --star-active: #d99100;
+    --star-inactive: #b3bac6;
+    --line-soft: rgba(16, 24, 40, 0.07);
+    --hair: rgba(16, 24, 40, 0.05);
+    --tile: var(--bg-surface-active);
+    --ring: 0 0 0 3px rgba(var(--accent-rgb), 0.16);
+    --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.07);
+    --shadow-2: 0 8px 22px rgba(16, 24, 40, 0.1);
+    --shadow-3: 0 20px 52px rgba(16, 24, 40, 0.18), 0 2px 8px rgba(16, 24, 40, 0.06);
+    --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06);
+    --shadow-card-hover: 0 6px 16px rgba(16, 24, 40, 0.1);
+    --shadow-hover: 0 6px 16px rgba(16, 24, 40, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    color-scheme: light;
+}
+
+body {
+    accent-color: var(--accent);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: rgba(var(--accent-rgb), 0.35);
+    color: var(--text-primary);
+}
+
+/* ------------------------------------------------------------------
+   6.2 Header and brand
+   ------------------------------------------------------------------ */
+body .panel-header {
+    background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-main) 100%);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+body .panel-header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+                rgba(var(--accent-rgb), 0) 0%,
+                rgba(var(--accent-rgb), 0.55) 50%,
+                rgba(var(--accent-rgb), 0) 100%);
+    pointer-events: none;
+}
+
+body .brand-logo {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+body .header-actions .icon-btn:hover {
+    color: var(--accent);
+    background: var(--accent-subtle);
+}
+
+body .lang-btn {
+    background: var(--accent-subtle);
+    border-color: rgba(var(--accent-rgb), 0.3);
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+body .lang-btn:hover {
+    background: rgba(var(--accent-rgb), 0.22);
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
+/* ------------------------------------------------------------------
+   6.3 Search
+   ------------------------------------------------------------------ */
+body .search-input {
+    background: var(--bg-surface);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+body .search-input:hover {
+    border-color: var(--border-strong);
+}
+
+body .search-input:focus {
+    background: var(--bg-surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18),
+                inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+body .search-input-wrap:focus-within {
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+body .view-toggle,
+body .sort-toggle {
+    background: var(--bg-surface);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* ------------------------------------------------------------------
+   6.4 Category tabs
+   ------------------------------------------------------------------ */
+body .tabs-container {
+    background: var(--bg-surface);
+    border-color: var(--border-color);
+}
+
+body .tab-indicator {
+    background: var(--accent-subtle);
+    border: 1px solid rgba(var(--accent-rgb), 0.32);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+body .tab-btn.active .tab-count {
+    background: rgba(var(--accent-rgb), 0.16);
+    color: var(--accent);
+}
+
+/* ------------------------------------------------------------------
+   6.5 Tool cards
+   ------------------------------------------------------------------ */
+body .tool-card {
+    background-color: var(--bg-surface);
+    background-image: var(--sheen);
+    border-color: var(--border-color);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), var(--shadow-card);
+}
+
+body .tool-card:hover {
+    background: var(--bg-surface-hover);
+    box-shadow: var(--shadow-hover) !important;
+}
+
+body .tool-card.is-running {
+    background: var(--accent-subtle);
+    border-color: rgba(var(--accent-rgb), 0.5);
+    box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1);
+}
+
+/* Category rail, revealed on hover only */
+body .tool-card::before {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    border-radius: 0 2px 2px 0;
+    background: var(--rail, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, top 0.18s ease, bottom 0.18s ease;
+}
+
+body .tool-card:hover::before {
+    opacity: 0.9;
+    top: 9px;
+    bottom: 9px;
+}
+
+body .tool-icon-wrap {
+    box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+
+body .cat-prepress .tool-icon-wrap {
+    box-shadow: inset 0 0 0 1px rgba(var(--prepress-rgb), 0.22);
+}
+
+body .cat-layout .tool-icon-wrap {
+    box-shadow: inset 0 0 0 1px rgba(var(--layout-rgb), 0.22);
+}
+
+body .cat-utilities .tool-icon-wrap {
+    box-shadow: inset 0 0 0 1px rgba(var(--util-rgb), 0.22);
+}
+
+body .run-btn {
+    background: rgba(var(--accent-rgb), 0.12);
+    border-color: rgba(var(--accent-rgb), 0.34);
+    color: var(--accent);
+}
+
+body .tool-list::-webkit-scrollbar-thumb:hover {
+    background-color: var(--accent);
+}
+
+/* ------------------------------------------------------------------
+   6.6 Footer
+   ------------------------------------------------------------------ */
+body .panel-footer {
+    background: linear-gradient(180deg, var(--bg-main) 0%, var(--bg-surface) 100%);
+    border-top: 1px solid var(--border-color);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+body .brand-badge {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+}
+
+/* ------------------------------------------------------------------
+   6.7 Light-mode elevation
+   ------------------------------------------------------------------ */
+body.theme-light .panel-header,
+body.theme-medium-light .panel-header {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 1px rgba(16, 24, 40, 0.04);
+}
+
+body.theme-light .brand-logo,
+body.theme-medium-light .brand-logo {
+    box-shadow: 0 0 0 1px rgba(16, 24, 40, 0.08), 0 1px 3px rgba(16, 24, 40, 0.12);
+}
+
+body.theme-light .search-input,
+body.theme-medium-light .search-input,
+body.theme-light .view-toggle,
+body.theme-medium-light .view-toggle,
+body.theme-light .sort-toggle,
+body.theme-medium-light .sort-toggle {
+    box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+
+body.theme-light .tool-card,
+body.theme-medium-light .tool-card {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), var(--shadow-card);
+}
+
+body.theme-light .search-input:focus,
+body.theme-medium-light .search-input:focus {
+    box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.16),
+                inset 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+
+body.theme-light .tab-indicator,
+body.theme-medium-light .tab-indicator {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+body.theme-light .panel-footer,
+body.theme-medium-light .panel-footer {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
