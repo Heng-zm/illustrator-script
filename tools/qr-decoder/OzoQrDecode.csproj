@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>OzoQrDecode</AssemblyName>
+    <RootNamespace>OzoQrDecode</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+
+    <!-- Managed fallback only. The shipped decoder is the native build in
+         tools/qr-decoder/native (see tools/build-qr-decoder.ps1). Pass
+         -p:PublishAot=true on a machine with the MSVC linker to go smaller
+         and faster than this trimmed single-file build. -->
+    <PublishAot Condition="'$(PublishAot)' == ''">false</PublishAot>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishTrimmed Condition="'$(PublishAot)' != 'true'">true</PublishTrimmed>
+    <EnableCompressionInSingleFile>false</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Same decoder engine as lib/zxing.dll (ZXing.Net 0.16.11). -->
+    <PackageReference Include="ZXing.Net" Version="0.16.11" />
+    <!-- Pure managed PNG/JPEG/BMP/GIF/TGA decoding; no GDI+ / System.Drawing. -->
+    <PackageReference Include="StbImageSharp" Version="2.30.15" />
+  </ItemGroup>
+
+</Project>

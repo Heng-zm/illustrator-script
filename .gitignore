@@ -6,3 +6,11 @@ dist/
 .env.*
 !.env.example
 node_modules/
+# Local agent config (may contain API keys — never commit)
+opencode.json
+# QR decoder build artifacts
+tools/qr-decoder/bin/
+tools/qr-decoder/obj/
+tools/qr-decoder/out-*/
+tools/qr-decoder/publish/
+tools/qr-decoder/.build/

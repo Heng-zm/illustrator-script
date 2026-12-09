@@ -17,6 +17,10 @@
         return String(value).replace(/^\s+|\s+$/g, "");
     }
 
+    function isAsciiPath(value) {
+        return /^[\x00-\x7F]*$/.test(String(value));
+    }
+
     function parsePositiveNumber(value) {
         if (value === null || value === undefined) return NaN;
         var normalized = trim(value).replace(/,/g, ".");
@@ -275,23 +279,51 @@
 
         var decoderScript = new File(helperFolder.fsName + "/decode-qr.ps1");
         var decoderLibrary = new File(helperFolder.fsName + "/zxing.dll");
-        if (!decoderScript.exists || !decoderLibrary.exists) {
-            throw new Error("The offline QR decoder files are missing from the lib folder.");
-        }
+        var nativeDecoder = new File(helperFolder.fsName + "/OzoQrDecode.exe");
 
         var token = new Date().getTime() + "-" + Math.floor(Math.random() * 1000000);
         var resultFile = new File(Folder.temp.fsName + "/illustrator-qr-result-" + token + ".txt");
         var runnerFile = new File(Folder.temp.fsName + "/illustrator-qr-runner-" + token + ".cmd");
-        // Encode the whole PowerShell command as UTF-16LE Base64 so cmd.exe
-        // never has to parse non-ASCII paths or shell metacharacters.
-        var powerShellCommand =
-            "& " + quotePowerShell(decoderScript.fsName) +
-            " -ImagePath " + quotePowerShell(imageFile.fsName) +
-            " -DecoderPath " + quotePowerShell(decoderLibrary.fsName) +
-            " -OutputPath " + quotePowerShell(resultFile.fsName);
-        var command =
-            'powershell.exe -NoLogo -NoProfile -NonInteractive -WindowStyle Hidden ' +
-            '-ExecutionPolicy Bypass -EncodedCommand ' + base64Utf16Le(powerShellCommand);
+        var jobFile = new File(Folder.temp.fsName + "/illustrator-qr-job-" + token + ".txt");
+
+        // The native helper skips the ~0.6 s PowerShell startup. Its .cmd runner
+        // can only pass ASCII paths, so the exe and job paths must be ASCII. The
+        // image and result paths travel inside the UTF-8 job file and may be
+        // Unicode (e.g. Khmer filenames). Otherwise fall back to PowerShell.
+        var useNative = nativeDecoder.exists &&
+            isAsciiPath(nativeDecoder.fsName) &&
+            isAsciiPath(jobFile.fsName);
+        if (!useNative && (!decoderScript.exists || !decoderLibrary.exists)) {
+            throw new Error("The offline QR decoder files are missing from the lib folder.");
+        }
+
+        var command;
+        var timeoutMessage;
+        if (useNative) {
+            jobFile.encoding = "UTF-8";
+            jobFile.lineFeed = "Windows";
+            if (!jobFile.open("w")) {
+                throw new Error("Could not create the offline QR decoder job file.");
+            }
+            jobFile.writeln(imageFile.fsName);
+            jobFile.writeln(resultFile.fsName);
+            jobFile.close();
+            command = '"' + nativeDecoder.fsName.replace(/%/g, "%%") +
+                '" -Job "' + jobFile.fsName.replace(/%/g, "%%") + '"';
+            timeoutMessage = "QR decoding timed out. Please try again.";
+        } else {
+            // Encode the whole PowerShell command as UTF-16LE Base64 so cmd.exe
+            // never has to parse non-ASCII paths or shell metacharacters.
+            var powerShellCommand =
+                "& " + quotePowerShell(decoderScript.fsName) +
+                " -ImagePath " + quotePowerShell(imageFile.fsName) +
+                " -DecoderPath " + quotePowerShell(decoderLibrary.fsName) +
+                " -OutputPath " + quotePowerShell(resultFile.fsName);
+            command =
+                'powershell.exe -NoLogo -NoProfile -NonInteractive -WindowStyle Hidden ' +
+                '-ExecutionPolicy Bypass -EncodedCommand ' + base64Utf16Le(powerShellCommand);
+            timeoutMessage = "QR decoding timed out. Please verify that PowerShell is accessible.";
+        }
 
         try {
             runnerFile.encoding = "ASCII";
@@ -319,7 +351,7 @@
                 $.sleep(100);
             }
             if (!resultFile.exists) {
-                throw new Error("QR decoding timed out. Please verify that PowerShell is accessible.");
+                throw new Error(timeoutMessage);
             }
 
             resultFile.encoding = "ASCII";
@@ -341,8 +373,10 @@
         } finally {
             try { if (runnerFile.opened) runnerFile.close(); } catch (ignoreRunnerClose) {}
             try { if (resultFile.opened) resultFile.close(); } catch (ignoreResultClose) {}
+            try { if (jobFile.opened) jobFile.close(); } catch (ignoreJobClose) {}
             try { if (runnerFile.exists) runnerFile.remove(); } catch (ignoreRunnerRemoval) {}
             try { if (resultFile.exists) resultFile.remove(); } catch (ignoreResultRemoval) {}
+            try { if (jobFile.exists) jobFile.remove(); } catch (ignoreJobRemoval) {}
         }
     }
 
